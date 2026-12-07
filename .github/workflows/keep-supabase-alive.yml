@@ -1,7 +1,7 @@
 name: Keep Supabase Active
 on:
   schedule:
-    - cron: '0 8 * * 1,4' # Runs Monday and Thursday at 08:00 UTC
+    - cron: '0 8 * * 1,4' # Jalan setiap Senin & Kamis pukul 08:00 UTC
   workflow_dispatch:
 
 jobs:
@@ -9,8 +9,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "Error: SUPABASE_URL is empty"
+            exit 1
+          fi
+          if [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Error: SUPABASE_PUBLISHABLE_KEY is empty"
+            exit 1
+          fi
+
           curl -f -s -o /dev/null \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/"on: Bearer $SUPABASE_PUBLISHABLE_KEY"
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/"

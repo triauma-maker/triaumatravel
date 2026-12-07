@@ -21,7 +21,7 @@ jobs:
           STATUS=$(curl -s -o response.txt -w "%{http_code}" \
             -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
             -H "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
-            "${SUPABASE_URL%/}/rest/v1/NAMA_TABEL?select=*&limit=1")
+            "${SUPABASE_URL%/}/rest/v1/triauma_cms_data?select=*&limit=1")
 
           echo "HTTP status: $STATUS"
           cat response.txt

@@ -1,7 +1,7 @@
 name: Keep Supabase Active
 on:
   schedule:
-    - cron: '0 8 * * 1,4' # Jalan setiap Senin & Kamis pukul 08:00 UTC
+    - cron: '0 8 * * 1,4'
   workflow_dispatch:
 
 jobs:
@@ -13,15 +13,19 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "Error: SUPABASE_URL is empty"
-            exit 1
-          fi
-          if [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "Error: SUPABASE_PUBLISHABLE_KEY is empty"
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Error: secret kosong"
             exit 1
           fi
 
-          curl -f -s -o /dev/null \
+          STATUS=$(curl -s -o response.txt -w "%{http_code}" \
             -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
-            "${SUPABASE_URL%/}/rest/v1/"
+            -H "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/NAMA_TABEL?select=*&limit=1")
+
+          echo "HTTP status: $STATUS"
+          cat response.txt
+
+          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then
+            exit 1
+          fi

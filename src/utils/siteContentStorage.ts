@@ -266,7 +266,7 @@ export const defaultSiteContent: SiteContentStore = {
     eyebrow: "TRIA UMA MICE",
     title: "Meet, connect, and experience Bali.",
     subtitle: "Travel and event planning solutions for groups and businesses.",
-    image: "/images/tri-uma-mice/hero.jpg",
+    image: "/images/tria-uma-mice/hero.jpg",
     heroCtaText: "DISCOVER YOUR NEXT JOURNEY",
     heroCtaHref: "/contact/",
     introEyebrow: "MEETINGS · INCENTIVES · CONFERENCES · EVENTS",

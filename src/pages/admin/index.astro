@@ -101,7 +101,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             </div>
             <h1 class="editorial-title text-4xl md:text-6xl mt-1">Website & Itinerary Admin</h1>
             <p class="text-white/70 max-w-2xl text-xs md:text-sm mt-3 leading-relaxed">
-              Edit all website content (Homepage, Hotels, Journal Stories, Plans, Offers, FAQs, Contact Info) and configure elements for the bespoke custom itinerary builder.
+              Edit website content including the Tria Uma MICE page, and configure elements for the bespoke custom itinerary builder.
             </p>
           </div>
 
@@ -189,6 +189,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             </button>
             <button data-wtab="about" class="wtab-btn px-3 py-1.5 text-xs tracking-wider uppercase border border-forest/20 text-forest/70 hover:border-forest">
               🏛️ About & Philosophy
+            </button>
+            <button data-wtab="mice" class="wtab-btn px-3 py-1.5 text-xs tracking-wider uppercase border border-forest/20 text-forest/70 hover:border-forest">
+              💼 Tria Uma MICE
             </button>
             <button data-wtab="contact" class="wtab-btn px-3 py-1.5 text-xs tracking-wider uppercase border border-forest/20 text-forest/70 hover:border-forest">
               📞 Contact Channels
@@ -405,6 +408,28 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     }, 2800);
   }
 
+  const htmlEscapes: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+  };
+
+  function escapeHtml(value: string): string {
+    return value.replace(/[&<>"']/g, (character) => htmlEscapes[character]);
+  }
+
+  function isSafeLink(value: string): boolean {
+    try {
+      return ["http:", "https:", "mailto:", "tel:"].includes(
+        new URL(value, window.location.origin).protocol,
+      );
+    } catch {
+      return false;
+    }
+  }
+
   function saveWithFeedback(save: Promise<unknown>, successMessage: string) {
     void save
       .then(() => showToast(successMessage))
@@ -547,7 +572,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   // ==========================================
   function renderWebsiteContentPanel() {
     // Show / hide "+ ADD" button for collections vs single forms
-    if (["general", "about", "contact"].includes(activeWebsiteTab)) {
+    if (["general", "about", "mice", "contact"].includes(activeWebsiteTab)) {
       btnAddWebsiteItem.classList.add("hidden");
     } else {
       btnAddWebsiteItem.classList.remove("hidden");
@@ -746,6 +771,159 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
       videoInput?.addEventListener("input", updateVideoBadge);
       updateVideoBadge();
+      return;
+    }
+
+    if (activeWebsiteTab === "mice") {
+      const mice = siteContent.mice;
+      websiteContentPanel.innerHTML = `
+        <form id="form-mice-content" class="max-w-4xl space-y-8 border border-forest/15 bg-white p-6 shadow-sm md:p-8">
+          <div class="flex flex-col gap-3 border-b border-forest/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h3 class="font-display text-2xl text-forest">Tria Uma MICE Page</h3>
+              <p class="mt-1 text-xs text-stone-500">Edit the hero, page introduction, service cards, and contact call to action.</p>
+            </div>
+            <a href="/tri-uma-mice/" target="_blank" rel="noreferrer" class="shrink-0 text-[10px] font-semibold uppercase tracking-widest text-forest underline underline-offset-4 hover:text-gold">
+              Preview MICE Page ↗
+            </a>
+          </div>
+
+          <section class="space-y-4">
+            <h4 class="border-b border-forest/10 pb-2 font-display text-xl text-forest">Hero</h4>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Eyebrow</label>
+                <input name="eyebrow" value="${escapeHtml(mice.eyebrow)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Hero Image URL or Path</label>
+                <input name="image" value="${escapeHtml(mice.image)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Title</label>
+              <input name="title" value="${escapeHtml(mice.title)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Subtitle</label>
+              <textarea name="subtitle" rows="2" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs">${escapeHtml(mice.subtitle)}</textarea>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Hero Button Text</label>
+                <input name="heroCtaText" value="${escapeHtml(mice.heroCtaText)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Hero Button Link</label>
+                <input name="heroCtaHref" value="${escapeHtml(mice.heroCtaHref)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h4 class="border-b border-forest/10 pb-2 font-display text-xl text-forest">Introduction</h4>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Eyebrow</label>
+              <input name="introEyebrow" value="${escapeHtml(mice.introEyebrow)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Heading</label>
+              <input name="introTitle" value="${escapeHtml(mice.introTitle)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Body</label>
+              <textarea name="introText" rows="3" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs">${escapeHtml(mice.introText)}</textarea>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h4 class="border-b border-forest/10 pb-2 font-display text-xl text-forest">Services</h4>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Section Heading</label>
+              <input name="servicesTitle" value="${escapeHtml(mice.servicesTitle)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+              ${mice.services.map((service, index) => `
+                <fieldset class="space-y-3 border border-forest/10 p-4">
+                  <legend class="px-1 text-[10px] font-semibold uppercase tracking-widest text-stone-500">Service ${index + 1}</legend>
+                  <div>
+                    <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Title</label>
+                    <input name="serviceTitle-${index}" value="${escapeHtml(service.title)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Description</label>
+                    <textarea name="serviceBody-${index}" rows="3" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs">${escapeHtml(service.body)}</textarea>
+                  </div>
+                </fieldset>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h4 class="border-b border-forest/10 pb-2 font-display text-xl text-forest">Contact Call to Action</h4>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Heading</label>
+              <input name="ctaTitle" value="${escapeHtml(mice.ctaTitle)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Description</label>
+              <textarea name="ctaText" rows="2" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs">${escapeHtml(mice.ctaText)}</textarea>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Button Text</label>
+                <input name="ctaButtonText" value="${escapeHtml(mice.ctaButtonText)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] font-medium uppercase tracking-wider text-forest">Button Link</label>
+                <input name="ctaButtonHref" value="${escapeHtml(mice.ctaButtonHref)}" class="w-full border border-forest/20 bg-ivory p-2.5 text-xs" />
+              </div>
+            </div>
+          </section>
+
+          <div class="flex justify-end border-t border-forest/10 pt-4">
+            <button type="submit" class="bg-forest px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-forest/90">
+              SAVE MICE PAGE CONTENT
+            </button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById("form-mice-content")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget as HTMLFormElement;
+        const formData = new FormData(form);
+        const value = (name: string) => String(formData.get(name) ?? "");
+        const heroCtaHref = value("heroCtaHref").trim();
+        const ctaButtonHref = value("ctaButtonHref").trim();
+        if (!isSafeLink(heroCtaHref) || !isSafeLink(ctaButtonHref)) {
+          showToast("Use an internal path or an HTTP(S), mailto:, or tel: link.");
+          return;
+        }
+
+        siteContent.mice = {
+          eyebrow: value("eyebrow"),
+          title: value("title"),
+          subtitle: value("subtitle"),
+          image: value("image"),
+          heroCtaText: value("heroCtaText"),
+          heroCtaHref,
+          introEyebrow: value("introEyebrow"),
+          introTitle: value("introTitle"),
+          introText: value("introText"),
+          servicesTitle: value("servicesTitle"),
+          services: siteContent.mice.services.map((service, index) => ({
+            ...service,
+            title: value(`serviceTitle-${index}`),
+            body: value(`serviceBody-${index}`),
+          })),
+          ctaTitle: value("ctaTitle"),
+          ctaText: value("ctaText"),
+          ctaButtonText: value("ctaButtonText"),
+          ctaButtonHref,
+        };
+        saveWithFeedback(saveSiteContent(siteContent), "MICE page updated!");
+      });
       return;
     }
 

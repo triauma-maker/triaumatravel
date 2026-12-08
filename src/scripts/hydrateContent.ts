@@ -259,6 +259,57 @@ export async function initSiteContentHydration() {
     if (homePlans) homePlans.innerHTML = content.plans.slice(0, 6).map((item) => contentCard(item, "plans")).join("");
   }
 
+  if (path === "/tri-uma-mice/" || path === "/tri-uma-mice" || path === "/tri-uma-mice/index.html") {
+    const mice = content.mice;
+    const setText = (selector: string, value: string) => {
+      const element = document.querySelector(selector);
+      if (element) element.textContent = value;
+    };
+
+    setText(".hero-eyebrow", mice.eyebrow);
+    setText(".hero-title", mice.title);
+    setText(".hero-subtitle", mice.subtitle);
+    setText(".hero-cta-label", mice.heroCtaText);
+    const setSafeHref = (selector: string, value: string) => {
+      const anchor = document.querySelector<HTMLAnchorElement>(selector);
+      if (!anchor) return;
+      try {
+        const protocol = new URL(value, window.location.origin).protocol;
+        if (!["http:", "https:", "mailto:", "tel:"].includes(protocol)) {
+          console.error(`Unsupported MICE page link protocol: ${protocol}`);
+          return;
+        }
+        anchor.href = value;
+      } catch (error) {
+        console.error("Could not apply MICE page link:", error);
+      }
+    };
+    const heroImage = document.querySelector<HTMLImageElement>(".hero-image");
+    if (heroImage) {
+      if (mice.image) heroImage.src = mice.image;
+      else heroImage.removeAttribute("src");
+    }
+    setSafeHref(".hero-cta", mice.heroCtaHref);
+
+    setText("[data-mice-intro-eyebrow]", mice.introEyebrow);
+    setText("[data-mice-intro-title]", mice.introTitle);
+    setText("[data-mice-intro-text]", mice.introText);
+    setText("[data-mice-services-title]", mice.servicesTitle);
+    document.querySelectorAll<HTMLElement>("[data-mice-service-index]").forEach((card) => {
+      const index = Number(card.dataset.miceServiceIndex);
+      const service = mice.services[index];
+      if (!service) return;
+      const title = card.querySelector("[data-mice-service-title]");
+      const body = card.querySelector("[data-mice-service-body]");
+      if (title) title.textContent = service.title;
+      if (body) body.textContent = service.body;
+    });
+    setText("[data-mice-cta-title]", mice.ctaTitle);
+    setText("[data-mice-cta-text]", mice.ctaText);
+    setText("[data-mice-cta-button-text]", mice.ctaButtonText);
+    setSafeHref("[data-mice-cta-button]", mice.ctaButtonHref);
+  }
+
   // Hotels and Experience page hero media
   const pageHeroKey = path.includes("/experience") ? "experienceHero" : null;
   if (pageHeroKey) {

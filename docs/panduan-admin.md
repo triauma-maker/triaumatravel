@@ -36,9 +36,10 @@ Akun admin harus sudah dibuat dan diberi akses admin oleh pengelola Supabase. Ji
 - **Experiences** — pengalaman yang ditampilkan situs serta media hero halaman Experiences.
 - **FAQs** — pertanyaan dan jawaban.
 - **About & Philosophy** — konten halaman About.
+- **Tria Uma MICE** — hero, pengantar, empat kartu layanan, dan ajakan menghubungi pada halaman MICE.
 - **Contact Channels** — email reservasi, WhatsApp, telepon, jam operasional, dan alamat.
 
-Tombol **+ ADD ...** muncul untuk koleksi yang mendukung banyak item. Tombol ini tidak muncul pada Homepage & Hero, About & Philosophy, atau Contact Channels karena ketiganya berupa formulir pengaturan tunggal. Pada Featured Hotels dan Experiences, pengaturan media hero halaman berada di atas daftar item; simpan bagian hero dan item secara terpisah.
+Tombol **+ ADD ...** muncul untuk koleksi yang mendukung banyak item. Tombol ini tidak muncul pada Homepage & Hero, About & Philosophy, Tria Uma MICE, atau Contact Channels karena tab-tab tersebut berupa formulir pengaturan tunggal. Pada Featured Hotels dan Experiences, pengaturan media hero halaman berada di atas daftar item; simpan bagian hero dan item secara terpisah.
 
 ### Tab Custom Itinerary Builder
 
@@ -91,6 +92,7 @@ Untuk Homepage & Hero, About & Philosophy, dan Contact Channels, edit kolom lang
 
 - **SAVE HOMEPAGE CONTENT** — menyimpan branding, teks dan media hero homepage, serta pernyataan filosofi homepage.
 - **SAVE ABOUT US CONTENT** — menyimpan judul, subtitle, gambar hero, dan filosofi halaman About.
+- **SAVE MICE PAGE CONTENT** — menyimpan hero, pengantar, empat layanan MICE, dan ajakan kontak halaman MICE. Gunakan **Preview MICE Page** untuk memeriksa halaman di tab baru.
 - **SAVE CONTACT CHANNELS** — menyimpan kanal reservasi dan alamat.
 - **Save Hotels Page Hero** / **Save Experience Page Hero** — menyimpan tipe media dan URL gambar/video hero untuk halaman terkait.
 

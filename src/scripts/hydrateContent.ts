@@ -259,7 +259,7 @@ export async function initSiteContentHydration() {
     if (homePlans) homePlans.innerHTML = content.plans.slice(0, 6).map((item) => contentCard(item, "plans")).join("");
   }
 
-  if (path === "/tri-uma-mice/" || path === "/tri-uma-mice" || path === "/tri-uma-mice/index.html") {
+  if (path === "/tria-uma-mice/" || path === "/tria-uma-mice" || path === "/tria-uma-mice/index.html") {
     const mice = content.mice;
     const setText = (selector: string, value: string) => {
       const element = document.querySelector(selector);

@@ -81,6 +81,29 @@ export interface SiteContactContent {
   officeHours: string;
 }
 
+export interface SiteMiceService {
+  title: string;
+  body: string;
+}
+
+export interface SiteMiceContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  heroCtaText: string;
+  heroCtaHref: string;
+  introEyebrow: string;
+  introTitle: string;
+  introText: string;
+  servicesTitle: string;
+  services: SiteMiceService[];
+  ctaTitle: string;
+  ctaText: string;
+  ctaButtonText: string;
+  ctaButtonHref: string;
+}
+
 export interface SiteContentStore {
   general: SiteGeneralContent;
   hotelsHero: SitePageHeroContent;
@@ -94,6 +117,7 @@ export interface SiteContentStore {
   faqs: FAQItem[];
   about: SiteAboutContent;
   contact: SiteContactContent;
+  mice: SiteMiceContent;
 }
 
 export const defaultExperiences: ExperienceItem[] = [
@@ -238,6 +262,28 @@ export const defaultSiteContent: SiteContentStore = {
     address: "Jl. Danau Tamblingan No. 88, Sanur, Bali 80228, Indonesia",
     officeHours: "Monday – Sunday, 08:00 – 20:00 WITA",
   },
+  mice: {
+    eyebrow: "TRIA UMA MICE",
+    title: "Meet, connect, and experience Bali.",
+    subtitle: "Travel and event planning solutions for groups and businesses.",
+    image: "/images/tri-uma-mice/hero.jpg",
+    heroCtaText: "DISCOVER YOUR NEXT JOURNEY",
+    heroCtaHref: "/contact/",
+    introEyebrow: "MEETINGS · INCENTIVES · CONFERENCES · EVENTS",
+    introTitle: "Your event, thoughtfully designed.",
+    introText: "Tria Uma helps plan your event and group travel in Bali, from transportation and accommodation to curated activity programs.",
+    servicesTitle: "MICE Services",
+    services: [
+      { title: "Meetings", body: "Support for your meeting requirements and group coordination." },
+      { title: "Incentives", body: "Tailor-made reward travel programs for your team." },
+      { title: "Conferences", body: "Travel logistics support for attendees and organizers." },
+      { title: "Events", body: "Transportation, accommodation, and activities to support your event." },
+    ],
+    ctaTitle: "Let's plan your event.",
+    ctaText: "Get in touch with the Tria Uma team to discuss your group or event requirements.",
+    ctaButtonText: "CONTACT US ↗",
+    ctaButtonHref: "/contact/",
+  },
 };
 
 export const SITE_STORAGE_KEYS = {
@@ -284,6 +330,14 @@ function normalizeSiteContent(parsed: Partial<SiteContentStore>): SiteContentSto
     faqs: parsed.faqs?.length ? parsed.faqs : defaultSiteContent.faqs,
     about: { ...defaultSiteContent.about, ...(parsed.about || {}) },
     contact: { ...defaultSiteContent.contact, ...(parsed.contact || {}) },
+    mice: {
+      ...defaultSiteContent.mice,
+      ...(parsed.mice || {}),
+      services: defaultSiteContent.mice.services.map((service, index) => ({
+        ...service,
+        ...(parsed.mice?.services?.[index] || {}),
+      })),
+    },
   };
 }
 

@@ -9,6 +9,8 @@ interface Props {
   videoUrl?: string;
   mediaType?: "image" | "video";
   compact?: boolean;
+  ctaText?: string;
+  ctaHref?: string;
 }
 
 const {
@@ -19,6 +21,8 @@ const {
   videoUrl = "",
   mediaType = "image",
   compact = false,
+  ctaText = "DISCOVER YOUR NEXT JOURNEY",
+  ctaHref = "/contact/",
 } = Astro.props;
 
 const videoInfo = parseOptimizedVideo(videoUrl);
@@ -94,10 +98,10 @@ const isVideoActive = mediaType === "video" && videoInfo.type !== "none";
     )}
 
     <a
-      href="/contact/"
+      href={ctaHref}
       class="hero-cta mt-9 inline-flex items-center gap-5 border-b border-white/70 pb-3 text-xs tracking-[0.15em] hover:border-gold hover:text-gold transition-colors"
     >
-      DISCOVER YOUR NEXT JOURNEY <span aria-hidden="true">↗</span>
+      <span class="hero-cta-label">{ctaText}</span> <span aria-hidden="true">↗</span>
     </a>
   </div>
 

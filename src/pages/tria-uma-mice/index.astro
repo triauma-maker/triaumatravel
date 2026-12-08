@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+---
+
+<BaseLayout
+  title="TRIA UMA MICE | Tria Uma"
+  description="Plan your meetings, incentives, conferences, or events in Bali with Tria Uma."
+>
+  <Hero
+    compact
+    eyebrow="TRIA UMA MICE"
+    title="Meet, connect, and experience Bali."
+    subtitle="Travel and event planning solutions for groups and businesses."
+    image="/images/tri-uma-mice/hero.jpg"
+  />
+
+  <section class="container-editorial py-16 md:py-24">
+    <p class="text-xs tracking-[0.25em] text-stone-500 mb-3">MEETINGS · INCENTIVES · CONFERENCES · EVENTS</p>
+    <h2 class="editorial-title text-4xl md:text-6xl text-forest max-w-3xl">
+      Your event, thoughtfully designed.
+    </h2>
+    <p class="mt-6 max-w-2xl text-sm leading-8 text-stone-600">
+      Tria Uma helps plan your event and group travel in Bali, from transportation
+      and accommodation to curated activity programs.
+    </p>
+  </section>
+
+  <section class="bg-sand/30 border-y border-forest/10 py-16 md:py-20">
+    <div class="container-editorial">
+      <h2 class="editorial-title text-3xl md:text-5xl text-forest mb-8">
+        MICE Services
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { title: "Meetings", body: "Support for your meeting requirements and group coordination." },
+          { title: "Incentives", body: "Tailor-made reward travel programs for your team." },
+          { title: "Conferences", body: "Travel logistics support for attendees and organizers." },
+          { title: "Events", body: "Transportation, accommodation, and activities to support your event." },
+        ].map((item) => (
+          <article class="border border-forest/15 bg-white p-6">
+            <h3 class="font-display text-xl text-forest mb-2">{item.title}</h3>
+            <p class="text-sm leading-7 text-stone-600">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest text-white py-16 text-center">
+    <div class="container-editorial max-w-2xl">
+      <h2 class="editorial-title text-3xl md:text-5xl">Let's plan your event.</h2>
+      <p class="mt-4 text-sm leading-7 text-white/70">
+        Get in touch with the Tria Uma team to discuss your group or event requirements.
+      </p>
+      <a
+        href="/contact/"
+        class="mt-7 inline-block bg-gold text-forest px-8 py-4 text-xs tracking-widest uppercase font-semibold"
+      >
+        CONTACT US ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>
